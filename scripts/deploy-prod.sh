@@ -49,7 +49,7 @@ if [[ "$INIT_ENV" == "true" ]]; then
     sed -i \
       -e 's/^APP_ENV=.*/APP_ENV=production/' \
       -e 's/^APP_DEBUG=.*/APP_DEBUG=false/' \
-      -e 's|^APP_URL=.*|APP_URL=https://campusmart.reezakim.my.id|' \
+      -e 's|^APP_URL=.*|APP_URL=https://campusmart.sangkat.web.id|' \
       -e 's/^LOG_LEVEL=.*/LOG_LEVEL=warning/' \
       -e 's/^DB_HOST=.*/DB_HOST=db/' \
       -e 's|^VALHALLA_BASE_URL=.*|VALHALLA_BASE_URL=http://valhalla:8002|' \
@@ -204,8 +204,8 @@ if [[ "$HTTP_UP" != "200" || "$HTTP_AUTH" != "401" ]]; then
 fi
 
 if [[ "$WITH_WEB" == "true" ]]; then
-  APP_HOST="$(printf '%s' "${APP_URL_VAL:-https://campusmart.reezakim.my.id}" | sed -E 's|^https?://([^/:]+).*|\1|')"
-  APP_PROTO="$(printf '%s' "${APP_URL_VAL:-https://campusmart.reezakim.my.id}" | sed -E 's|^(https?)://.*|\1|')"
+  APP_HOST="$(printf '%s' "${APP_URL_VAL:-https://campusmart.sangkat.web.id}" | sed -E 's|^https?://([^/:]+).*|\1|')"
+  APP_PROTO="$(printf '%s' "${APP_URL_VAL:-https://campusmart.sangkat.web.id}" | sed -E 's|^(https?)://.*|\1|')"
   [[ "$APP_PROTO" == "http" || "$APP_PROTO" == "https" ]] || APP_PROTO="https"
 
   HTTP_WEB_HEALTH="$(curl -s -o /dev/null -w '%{http_code}' -H "Host: ${APP_HOST}" "http://127.0.0.1:${APP_PORT}/web-health" || echo "000")"

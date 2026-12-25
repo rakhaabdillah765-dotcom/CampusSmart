@@ -1,6 +1,6 @@
 # Optional Cloudflare Tunnel overlay (aktif otomatis di scripts/deploy-prod.sh bila CLOUDFLARE_TUNNEL_TOKEN diisi di .env).
 # Di Cloudflare Zero Trust Dashboard -> Public Hostname:
-#   campusmart.reezakim.my.id -> HTTP -> 127.0.0.1:8000
+#   campusmart.sangkat.web.id -> HTTP -> 127.0.0.1:8000
 
 services:
   cloudflared:

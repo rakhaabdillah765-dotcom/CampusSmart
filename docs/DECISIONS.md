@@ -85,3 +85,8 @@ Keputusan:
 Konsekuensi & Rollback:
 - Framework `laravel-rust` masih beta (`0.3.0`), sehingga `Cargo.lock` dan `package-lock.json` dikunci dan di-commit.
 - Rollback aman: `web-rust/` terisolasi dalam folder & container Docker terpisah tanpa mengubah/menghapus `backend/`, `android/`, atau skema MariaDB existing; Nginx dapat langsung mengembalikan routing ke PHP-only kapan saja.
+
+## 2026-12-25 DOMAIN Domain produksi pindah ke campusmart.sangkat.web.id
+Konteks: domain produksi sebelumnya `campusmart.reezakim.my.id` diganti atas permintaan pengguna. Web Rust menolak Host yang tidak sama dengan `APP_URL` (HTTP 400 di `/login`), jadi env live dan DNS harus dipindah bersamaan.
+Keputusan: semua default di repo (`.env.example`, `web-rust/.env.example`, `android/gradle.properties`, `scripts/deploy-prod.sh`, komentar Nginx/Tunnel, docs) memakai `https://campusmart.sangkat.web.id`. Catatan historis di file ini dan `PROGRESS.md` tidak diubah. Langkah cutover server ada di `docs/DEPLOY.md §2.2`.
+Alasan: satu domain konsisten untuk API, Web, dan APK release; domain lama tetap perlu hidup sementara karena APK yang sudah terpasang menyimpan URL lama di `BuildConfig`.

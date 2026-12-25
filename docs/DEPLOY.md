@@ -89,7 +89,7 @@ curl -i http://localhost:8000/up
 
 **HTTPS produksi:** taruh reverse proxy di depan port 8000 (Caddy, Nginx Proxy Manager, atau Cloudflare Tunnel). Android release **menolak** HTTP biasa.
 
-### 2.1 Deploy Produksi 1x Klik (`https://campusmart.reezakim.my.id`) & Migrasi Backup
+### 2.1 Deploy Produksi 1x Klik (`https://campusmart.sangkat.web.id`) & Migrasi Backup
 
 Repository menyediakan stack produksi terpadu:
 - `compose.prod.yaml` — PHP immutable (`www-data`), unified Nginx gateway (`docker/nginx/prod.conf`: `/api/*`, `/privacy`, `/delete-account`, `/up` → Laravel PHP; `/` → Laravel Rust) bind ke `127.0.0.1:8000`, rotasi log Docker (`10m x 3`).
@@ -106,7 +106,7 @@ Alur setup server produksi baru (1x klik setelah `.env` diisi):
 git clone https://github.com/reezakim/campusmart.git && cd campusmart
 ./scripts/deploy-prod.sh --init-env
 nano .env            # isi DB_PASSWORD, DB_ROOT_PASSWORD, opsional CLOUDFLARE_TUNNEL_TOKEN
-nano backend/.env    # pastikan APP_URL=https://campusmart.reezakim.my.id, DB_PASSWORD (sama), opsional GOOGLE_WEB_CLIENT_ID
+nano backend/.env    # pastikan APP_URL=https://campusmart.sangkat.web.id, DB_PASSWORD (sama), opsional GOOGLE_WEB_CLIENT_ID
 
 # 2. (Opsional) Restore backup DB (4.303 universitas) + tile Valhalla dari server laptop
 ./scripts/restore.sh backups/campusmart-db-<STAMP>.sql.gz \
@@ -116,12 +116,25 @@ nano backend/.env    # pastikan APP_URL=https://campusmart.reezakim.my.id, DB_PA
 ./scripts/deploy-prod.sh
 ```
 
-Di Cloudflare Zero Trust Dashboard → **Public Hostname**: arahkan `campusmart.reezakim.my.id` ke `HTTP` → `127.0.0.1:8000`.
+Di Cloudflare Zero Trust Dashboard → **Public Hostname**: arahkan `campusmart.sangkat.web.id` ke `HTTP` → `127.0.0.1:8000`.
 
 Cron backup harian di server produksi (opsional, 02:00 WIB):
 ```cron
 0 2 * * * cd /path/to/campusmart && ./scripts/backup.sh >> /var/log/campusmart-backup.log 2>&1
 ```
+
+### 2.2 Ganti domain di server yang sudah jalan
+
+`--init-env` tidak menimpa `.env` yang sudah ada, jadi server lama harus diubah manual. Urutan:
+
+1. Cloudflare Zero Trust → **Public Hostname**: tambah `campusmart.sangkat.web.id` → `HTTP` → `127.0.0.1:8000`. Jangan hapus hostname lama dulu.
+2. Ubah `APP_DOMAIN` di `.env`, dan `APP_URL` di `backend/.env` serta `web-rust/.env`, ke domain baru.
+3. Jalankan `./scripts/deploy-prod.sh`.
+4. Cek `https://campusmart.sangkat.web.id/up` dan `/login` → 200.
+5. Kalau Google Sign-In web dipakai: tambah domain baru di **Authorized JavaScript origins** milik OAuth Web client (project Google Cloud di §4).
+6. Build ulang dan bagikan APK release. APK lama tetap memanggil domain lama, jadi hostname lama baru boleh dihapus setelah semua pengguna memperbarui aplikasi.
+
+Setelah langkah 3, halaman web hanya melayani domain baru: Host lain dijawab HTTP 400. API (`/api/*`) tetap bisa diakses lewat kedua domain.
 
 ## 3. Laragon (Windows)
 
