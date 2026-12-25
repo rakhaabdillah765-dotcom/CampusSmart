@@ -2,7 +2,7 @@
 
 **Status:** Proposed, explicitly approved by product owner for implementation  
 **Tanggal:** 14 Desember 2026  
-**Repository:** `https://github.com/reezakim/campusmart`
+**Repository:** `https://github.com/rakhaabdillah765-dotcom/CampusSmart`
 
 ## 1. Tujuan
 

@@ -189,7 +189,7 @@ Centang task setelah AC terbukti. Tulis 1 baris catatan di bawahnya.
 - [x] WEB-05.2 Gateway produksi terpadu & deploy 1-klik (`https://campusmart.sangkat.web.id`)
   - Tambah `web-rust/Dockerfile` (multi-stage Node 22 + Rust release + Debian runtime), `docker/nginx/prod.conf` (DNS dinamis `127.0.0.11`; `/api/*`, `/privacy`, `/delete-account`, `/up` → PHP; `/` → `web-rust`), `compose.web.yaml`, `compose.tunnel.yaml`, pembaruan `compose.prod.yaml` & `.env.example`, serta `scripts/deploy-prod.sh` (1-klik `--init-env`, auto `APP_KEY` PHP+Rust, sinkron env, backup pre-deploy, build/up, migrate/cache, smoke check).
 - [x] DOMAIN Ganti domain default repo ke `https://campusmart.sangkat.web.id`
-  - Default env, URL release Android, script deploy, dan docs diperbarui. Cutover server live (DNS, `.env`, APK baru) belum dijalankan; langkahnya di `docs/DEPLOY.md §2.2`.
+  - Default env, URL release Android, script deploy, dan docs diperbarui. Server live sudah pindah (2026-12-25): `/up`, `/web-health`, `/login` → 200 dan `/api/routes/plan` guest → 401 di domain baru. APK release dengan URL baru belum di-build; langkah lengkap di `docs/DEPLOY.md §2.2`.
 
 ## Verifikasi terakhir
 

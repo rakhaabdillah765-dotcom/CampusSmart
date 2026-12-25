@@ -103,7 +103,7 @@ Repository menyediakan stack produksi terpadu:
 Alur setup server produksi baru (1x klik setelah `.env` diisi):
 ```bash
 # 1. Clone repo & buat template env
-git clone https://github.com/reezakim/campusmart.git && cd campusmart
+git clone https://github.com/rakhaabdillah765-dotcom/CampusSmart.git && cd CampusSmart
 ./scripts/deploy-prod.sh --init-env
 nano .env            # isi DB_PASSWORD, DB_ROOT_PASSWORD, opsional CLOUDFLARE_TUNNEL_TOKEN
 nano backend/.env    # pastikan APP_URL=https://campusmart.sangkat.web.id, DB_PASSWORD (sama), opsional GOOGLE_WEB_CLIENT_ID
